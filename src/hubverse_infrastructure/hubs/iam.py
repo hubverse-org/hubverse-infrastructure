@@ -31,9 +31,14 @@ def create_trust_policy(org: str, repo: str):
                         values=["sts.amazonaws.com"],
                     ),
                     aws.iam.GetPolicyDocumentStatementConditionArgs(
-                        test="StringEquals",
+                        test="StringLike",
                         variable=f"{oidc_github.url}:sub",
-                        values=[f"repo:{org}/{repo}:ref:refs/heads/main"],
+                        values=[
+                            # name-based subject (repos created before 2026-07-15)
+                            f"repo:{org}/{repo}:ref:refs/heads/main",
+                            # immutable subject (repos created or renamed after 2026-07-15)
+                            f"repo:{org}@*/{repo}@*:ref:refs/heads/main",
+                        ],
                     ),
                 ],
             )
