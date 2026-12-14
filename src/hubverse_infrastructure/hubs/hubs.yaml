@@ -38,3 +38,6 @@ hubs:
 - hub: dashboard-test-hub
   org: hubverse-org
   repo: dashboard-test-hub
+- hub: election-forecasts-2020-archive
+  org: hubverse-org
+  repo: election-forecasts-2020-archive
